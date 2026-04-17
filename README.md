@@ -34,3 +34,15 @@ Inference preprocessing:
 ```bash
 fiveg-preprocess inference --input data/inference
 ```
+
+Training benchmark with local MLflow tracking:
+
+```bash
+fiveg-train
+```
+
+This command trains four classical machine-learning classifiers on
+`data/processed/training_features_augmented.csv`, excludes the `description`
+column from model inputs, logs metrics and plots to a local MLflow store in
+`mlruns/`, saves all fitted models in `models/`, and copies the top model with
+the `best_model_` prefix.

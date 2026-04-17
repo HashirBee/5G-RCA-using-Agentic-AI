@@ -9,9 +9,13 @@ description = "Reusable 5G PCAP preprocessing pipeline for training and inferenc
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
+  "mlflow>=2.20",
+  "matplotlib>=3.9",
   "numpy>=2.0",
   "pandas>=2.2",
   "scapy>=2.5",
+  "scikit-learn>=1.6",
+  "seaborn>=0.13",
 ]
 
 [project.optional-dependencies]
@@ -21,6 +25,7 @@ dev = [
 
 [project.scripts]
 fiveg-preprocess = "preprocessing.cli:main"
+fiveg-train = "training.cli:main"
 
 [tool.setuptools]
 package-dir = {"" = "src"}

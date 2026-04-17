@@ -1,0 +1,3 @@
+[console_scripts]
+fiveg-preprocess = preprocessing.cli:main
+fiveg-train = training.cli:main

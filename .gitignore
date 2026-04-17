@@ -1,3 +1,7 @@
 .env
 env/
 data/training/**/*.pcap
+mlruns/
+models/
+reports/training/
+**/__pycache__/
