@@ -31,7 +31,7 @@ class WindowAuditRecord:
 def _build_window_row(window: PacketWindow, label: str | None = None) -> tuple[dict[str, object], WindowAuditRecord]:
     features = extract_window_features(window)
     row: dict[str, object] = dict(features)
-    row["description"] = build_fault_description(features)
+    row["description"] = build_fault_description(features, source_file=window.source_file)
     if label is not None:
         row["class"] = label
 
