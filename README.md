@@ -35,6 +35,18 @@ Inference preprocessing:
 fiveg-preprocess inference --input data/inference
 ```
 
+Batch inference with the tuned Extra Trees model:
+
+```bash
+fiveg-infer --input data/inference --model best_model_extra_trees_tuned.joblib
+```
+
+This command preprocesses each PCAP in `data/inference` with the same windowing
+and feature-extraction pipeline used elsewhere, writes `inf_*.csv` feature files
+to `data/processed/`, runs predictions with
+`models/best_model_extra_trees_tuned.joblib`, and saves `pred_*.csv` window-level
+prediction files into `data/inference/`.
+
 Training benchmark with local MLflow tracking:
 
 ```bash

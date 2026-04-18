@@ -25,6 +25,7 @@ dev = [
 
 [project.scripts]
 fiveg-preprocess = "preprocessing.cli:main"
+fiveg-infer = "inference.cli:main"
 fiveg-train = "training.cli:main"
 
 [tool.setuptools]
@@ -34,4 +35,5 @@ package-dir = {"" = "src"}
 where = ["src"]
 
 [tool.pytest.ini_options]
+addopts = ["--import-mode=importlib"]
 testpaths = ["tests"]

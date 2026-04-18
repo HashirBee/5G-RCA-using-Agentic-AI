@@ -28,6 +28,16 @@ class WindowAuditRecord:
     label: str | None
 
 
+WINDOW_AUDIT_COLUMNS = [
+    "source_file",
+    "window_index",
+    "start_time",
+    "end_time",
+    "packet_count",
+    "label",
+]
+
+
 def _build_window_row(window: PacketWindow, label: str | None = None) -> tuple[dict[str, object], WindowAuditRecord]:
     features = extract_window_features(window)
     row: dict[str, object] = dict(features)
@@ -53,6 +63,25 @@ def _ensure_dataframe_columns(frame: pd.DataFrame, expected_columns: list[str]) 
     return frame.loc[:, expected_columns]
 
 
+def _build_frames_from_windows(
+    windows,
+    *,
+    label: str | None,
+    include_class: bool,
+) -> tuple[pd.DataFrame, pd.DataFrame]:
+    rows: list[dict[str, object]] = []
+    audits: list[dict[str, object]] = []
+    for window in windows:
+        row, audit = _build_window_row(window, label=label)
+        rows.append(row)
+        audits.append(asdict(audit))
+
+    expected_columns = FINAL_TRAINING_COLUMNS if include_class else FINAL_INFERENCE_COLUMNS
+    frame = _ensure_dataframe_columns(pd.DataFrame(rows), expected_columns)
+    audit_frame = pd.DataFrame(audits, columns=WINDOW_AUDIT_COLUMNS)
+    return frame, audit_frame
+
+
 def _write_outputs(
     config: PreprocessorConfig,
     data_frame: pd.DataFrame,
@@ -72,6 +101,27 @@ def _write_outputs(
         stride_seconds=config.stride_seconds,
     )
     write_schema_file(schema, config.processed_dir / config.schema_file_name)
+
+
+def preprocess_inference_capture(
+    capture_file: str | Path,
+    config: PreprocessorConfig | None = None,
+) -> tuple[pd.DataFrame, pd.DataFrame]:
+    config = config or PreprocessorConfig()
+    capture_path = Path(capture_file)
+    if not capture_path.exists():
+        raise FileNotFoundError(f"Inference capture not found: {capture_path}")
+    if not capture_path.is_file():
+        raise ValueError(f"Inference capture path must be a file: {capture_path}")
+
+    windows = iter_window_capture_file(
+        path=capture_path,
+        window_size_seconds=config.window_size_seconds,
+        stride_seconds=config.stride_seconds,
+        include_partial_final_window=config.include_partial_final_window,
+        min_packets_per_window=config.min_packets_per_window,
+    )
+    return _build_frames_from_windows(windows, label=None, include_class=False)
 
 
 def preprocess_training_corpus(config: PreprocessorConfig | None = None) -> pd.DataFrame:
@@ -98,13 +148,12 @@ def preprocess_training_corpus(config: PreprocessorConfig | None = None) -> pd.D
                 include_partial_final_window=config.include_partial_final_window,
                 min_packets_per_window=config.min_packets_per_window,
             )
-            for window in windows:
-                row, audit = _build_window_row(window, label=label)
-                rows.append(row)
-                audits.append(asdict(audit))
+            frame, audit_frame = _build_frames_from_windows(windows, label=label, include_class=True)
+            rows.extend(frame.to_dict(orient="records"))
+            audits.extend(audit_frame.to_dict(orient="records"))
 
-    frame = pd.DataFrame(rows)
-    audit_frame = pd.DataFrame(audits)
+    frame = _ensure_dataframe_columns(pd.DataFrame(rows), FINAL_TRAINING_COLUMNS)
+    audit_frame = pd.DataFrame(audits, columns=WINDOW_AUDIT_COLUMNS)
     _write_outputs(
         config=config,
         data_frame=frame,
@@ -113,7 +162,7 @@ def preprocess_training_corpus(config: PreprocessorConfig | None = None) -> pd.D
         audit_csv_name=config.training_audit_csv_name,
         include_class=True,
     )
-    return _ensure_dataframe_columns(frame, FINAL_TRAINING_COLUMNS)
+    return frame
 
 
 def preprocess_inference_path(
@@ -129,20 +178,12 @@ def preprocess_inference_path(
     audits: list[dict[str, object]] = []
     for capture_file in iter_capture_files(target, recursive=config.recursive):
         print(f"Processing inference capture: {capture_file}")
-        windows = iter_window_capture_file(
-            path=capture_file,
-            window_size_seconds=config.window_size_seconds,
-            stride_seconds=config.stride_seconds,
-            include_partial_final_window=config.include_partial_final_window,
-            min_packets_per_window=config.min_packets_per_window,
-        )
-        for window in windows:
-            row, audit = _build_window_row(window, label=None)
-            rows.append(row)
-            audits.append(asdict(audit))
+        frame, audit_frame = preprocess_inference_capture(capture_file=capture_file, config=config)
+        rows.extend(frame.to_dict(orient="records"))
+        audits.extend(audit_frame.to_dict(orient="records"))
 
-    frame = pd.DataFrame(rows)
-    audit_frame = pd.DataFrame(audits)
+    frame = _ensure_dataframe_columns(pd.DataFrame(rows), FINAL_INFERENCE_COLUMNS)
+    audit_frame = pd.DataFrame(audits, columns=WINDOW_AUDIT_COLUMNS)
     _write_outputs(
         config=config,
         data_frame=frame,
@@ -151,4 +192,4 @@ def preprocess_inference_path(
         audit_csv_name=config.inference_audit_csv_name,
         include_class=False,
     )
-    return _ensure_dataframe_columns(frame, FINAL_INFERENCE_COLUMNS)
+    return frame
