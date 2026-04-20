@@ -4,10 +4,14 @@ Version: 0.1.0
 Summary: Reusable 5G PCAP preprocessing pipeline for training and inference.
 Requires-Python: >=3.11
 Description-Content-Type: text/markdown
+Requires-Dist: chromadb>=0.5
+Requires-Dist: google-genai>=0.8
+Requires-Dist: langchain-core>=0.3
 Requires-Dist: mlflow>=2.20
 Requires-Dist: matplotlib>=3.9
 Requires-Dist: numpy>=2.0
 Requires-Dist: pandas>=2.2
+Requires-Dist: pypdf>=5.0
 Requires-Dist: scapy>=2.5
 Requires-Dist: scikit-learn>=1.6
 Requires-Dist: seaborn>=0.13
@@ -50,6 +54,18 @@ Inference preprocessing:
 ```bash
 fiveg-preprocess inference --input data/inference
 ```
+
+Batch inference with the tuned Extra Trees model:
+
+```bash
+fiveg-infer --input data/inference --model best_model_extra_trees_tuned.joblib
+```
+
+This command preprocesses each PCAP in `data/inference` with the same windowing
+and feature-extraction pipeline used elsewhere, writes `inf_*.csv` feature files
+to `data/processed/`, runs predictions with
+`models/best_model_extra_trees_tuned.joblib`, and saves `pred_*.csv` window-level
+prediction files into `data/inference/`.
 
 Training benchmark with local MLflow tracking:
 
