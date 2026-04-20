@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 import pandas as pd
 
@@ -28,6 +28,15 @@ class FaultEntry:
     description: str
 
 
+@dataclass(slots=True, frozen=True)
+class FaultAnalysis:
+    predicted_class: str
+    description: str
+    response_text: str
+    prompt_context: str
+    source_paths: tuple[str, ...]
+
+
 @dataclass(slots=True)
 class CaptureRAGResult:
     capture_file: str
@@ -37,9 +46,30 @@ class CaptureRAGResult:
     fault_entries: list[FaultEntry]
     faults: dict[str, list[str]]
     used_rag: bool
+    analyses: list[FaultAnalysis] = field(default_factory=list)
 
 
 def run_rag_inference_batch(config: RAGConfig | None = None) -> list[CaptureRAGResult]:
+    results = run_rag_analysis_batch(config)
+
+    for result in results:
+        print_capture_header(result.capture_file)
+
+        if not result.used_rag:
+            print_normal_traffic_result()
+            continue
+
+        print_fault_summary(
+            [(entry.predicted_class, entry.description) for entry in result.fault_entries]
+        )
+        for index, analysis in enumerate(result.analyses, start=1):
+            print_fault_section_header(index, len(result.analyses), analysis.predicted_class)
+            stream_to_console((analysis.response_text,))
+
+    return results
+
+
+def run_rag_analysis_batch(config: RAGConfig | None = None) -> list[CaptureRAGResult]:
     config = config or RAGConfig()
     artifacts = run_inference_batch(config.to_inference_config())
     results: list[CaptureRAGResult] = []
@@ -48,41 +78,56 @@ def run_rag_inference_batch(config: RAGConfig | None = None) -> list[CaptureRAGR
     for artifact in artifacts:
         prediction_frame = pd.read_csv(artifact.predictions_csv_path)
         result = build_capture_result(artifact, prediction_frame)
-        print_capture_header(result.capture_file)
-
-        if not result.used_rag:
-            print_normal_traffic_result()
-            results.append(result)
-            continue
-
-        print_fault_summary(
-            [(entry.predicted_class, entry.description) for entry in result.fault_entries]
+        result.analyses, knowledge_index = build_fault_analyses(
+            result=result,
+            config=config,
+            knowledge_index=knowledge_index,
         )
-        if knowledge_index is None:
-            knowledge_index = load_or_build_knowledge_index(config)
-
-        for index, fault_entry in enumerate(result.fault_entries, start=1):
-            retrieved = retrieve_grounding_context(
-                index=knowledge_index,
-                predicted_class=fault_entry.predicted_class,
-                description=fault_entry.description,
-                operator_query=config.query,
-                top_k=config.retrieval_k,
-            )
-            print_fault_section_header(index, len(result.fault_entries), fault_entry.predicted_class)
-            stream_to_console(
-                stream_grounded_response(
-                    config=config,
-                    predicted_class=fault_entry.predicted_class,
-                    description=fault_entry.description,
-                    context=retrieved.prompt_context,
-                    query=config.query,
-                )
-            )
-
         results.append(result)
 
     return results
+
+
+def build_fault_analyses(
+    result: CaptureRAGResult,
+    config: RAGConfig,
+    knowledge_index: PersistentKnowledgeIndex | None,
+) -> tuple[list[FaultAnalysis], PersistentKnowledgeIndex | None]:
+    if not result.used_rag:
+        return [], knowledge_index
+
+    if knowledge_index is None:
+        knowledge_index = load_or_build_knowledge_index(config)
+
+    analyses: list[FaultAnalysis] = []
+    for fault_entry in result.fault_entries:
+        retrieved = retrieve_grounding_context(
+            index=knowledge_index,
+            predicted_class=fault_entry.predicted_class,
+            description=fault_entry.description,
+            operator_query=config.query,
+            top_k=config.retrieval_k,
+        )
+        response_text = "".join(
+            stream_grounded_response(
+                config=config,
+                predicted_class=fault_entry.predicted_class,
+                description=fault_entry.description,
+                context=retrieved.prompt_context,
+                query=config.query,
+            )
+        ).strip()
+        analyses.append(
+            FaultAnalysis(
+                predicted_class=fault_entry.predicted_class,
+                description=fault_entry.description,
+                response_text=response_text,
+                prompt_context=retrieved.prompt_context,
+                source_paths=tuple(chunk.source_path for chunk in retrieved.chunks),
+            )
+        )
+
+    return analyses, knowledge_index
 
 
 def build_capture_result(
@@ -99,6 +144,7 @@ def build_capture_result(
         fault_entries=fault_entries,
         faults=faults,
         used_rag=bool(fault_entries),
+        analyses=[],
     )
 
 

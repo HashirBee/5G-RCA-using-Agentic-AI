@@ -5,7 +5,13 @@ from pathlib import Path
 import pandas as pd
 
 from RAG.config import RAGConfig
-from RAG.pipeline import FaultEntry, aggregate_fault_entries, build_fault_dictionary, run_rag_inference_batch
+from RAG.pipeline import (
+    FaultEntry,
+    aggregate_fault_entries,
+    build_fault_dictionary,
+    run_rag_analysis_batch,
+    run_rag_inference_batch,
+)
 from inference.pipeline import InferenceArtifact
 
 
@@ -144,7 +150,10 @@ def test_run_rag_inference_batch_skips_llm_for_normal_and_streams_for_fault(
         lambda index, predicted_class, description, operator_query, top_k: type(
             "Retrieved",
             (),
-            {"prompt_context": f"context for {predicted_class}: {description}"},
+            {
+                "prompt_context": f"context for {predicted_class}: {description}",
+                "chunks": [type("Chunk", (), {"source_path": "guide.txt"})()],
+            },
         )(),
     )
     monkeypatch.setattr(
@@ -166,3 +175,51 @@ def test_run_rag_inference_batch_skips_llm_for_normal_and_streams_for_fault(
     assert "Faults detected: 1" in console_output
     assert "[RAG Analysis 1/1] congestion" in console_output
     assert "streamed response" in console_output
+
+
+def test_run_rag_analysis_batch_returns_structured_fault_analyses(monkeypatch, tmp_path) -> None:
+    prediction_path = tmp_path / "pred_fault.csv"
+    pd.DataFrame(
+        [
+            {
+                "predicted_class": "congestion",
+                "description": "queue build-up on a dominant tunnel",
+            }
+        ]
+    ).to_csv(prediction_path, index=False)
+
+    artifact = InferenceArtifact(
+        capture_file=str(tmp_path / "fault.pcap"),
+        features_csv_path=str(tmp_path / "inf_fault.csv"),
+        predictions_csv_path=str(prediction_path),
+        row_count=1,
+    )
+
+    monkeypatch.setattr("RAG.pipeline.run_inference_batch", lambda config: [artifact])
+    monkeypatch.setattr("RAG.pipeline.load_or_build_knowledge_index", lambda config: object())
+    monkeypatch.setattr(
+        "RAG.pipeline.retrieve_grounding_context",
+        lambda index, predicted_class, description, operator_query, top_k: type(
+            "Retrieved",
+            (),
+            {
+                "prompt_context": "context block",
+                "chunks": [type("Chunk", (), {"source_path": "guide.txt"})()],
+            },
+        )(),
+    )
+    monkeypatch.setattr(
+        "RAG.pipeline.stream_grounded_response",
+        lambda config, predicted_class, description, context, query: iter(
+            ["first part ", "second part"]
+        ),
+    )
+
+    results = run_rag_analysis_batch(RAGConfig(project_root=tmp_path))
+
+    assert len(results) == 1
+    assert results[0].used_rag is True
+    assert len(results[0].analyses) == 1
+    assert results[0].analyses[0].predicted_class == "congestion"
+    assert results[0].analyses[0].response_text == "first part second part"
+    assert results[0].analyses[0].source_paths == ("guide.txt",)

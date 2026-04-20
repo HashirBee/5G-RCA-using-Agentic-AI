@@ -11,6 +11,7 @@ requires-python = ">=3.11"
 dependencies = [
   "chromadb>=0.5",
   "google-genai>=0.8",
+  "gradio>=5.0",
   "langchain-core>=0.3",
   "mlflow>=2.20",
   "matplotlib>=3.9",
@@ -32,6 +33,7 @@ fiveg-preprocess = "preprocessing.cli:main"
 fiveg-infer = "inference.cli:main"
 fiveg-rag-infer = "RAG.cli:main"
 fiveg-train = "training.cli:main"
+fiveg-webapp = "webapp:main"
 
 [tool.setuptools]
 package-dir = {"" = "src"}

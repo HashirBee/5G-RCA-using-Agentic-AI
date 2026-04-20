@@ -37,3 +37,4 @@ src/training/data.py
 src/training/evaluation.py
 src/training/models.py
 src/training/pipeline.py
+tests/test_webapp.py
