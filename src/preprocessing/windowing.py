@@ -37,6 +37,7 @@ def iter_windows(
     include_partial_final_window: bool = True,
     min_packets_per_window: int = 1,
     source_file: Path | None = None,
+    origin_time: float | None = None,
 ) -> Iterator[PacketWindow]:
     packet_iter = iter(packets)
     try:
@@ -47,7 +48,7 @@ def iter_windows(
     if stride_seconds <= 0 or window_size_seconds <= 0:
         raise ValueError("Window size and stride must be positive.")
 
-    origin = first_packet.timestamp
+    origin = first_packet.timestamp if origin_time is None else origin_time
     next_window_start = origin
     next_window_index = 0
     active_windows: list[_ActiveWindow] = []
@@ -111,6 +112,7 @@ def build_windows(
     include_partial_final_window: bool = True,
     min_packets_per_window: int = 1,
     source_file: Path | None = None,
+    origin_time: float | None = None,
 ) -> list[PacketWindow]:
     return list(
         iter_windows(
@@ -120,6 +122,7 @@ def build_windows(
             include_partial_final_window=include_partial_final_window,
             min_packets_per_window=min_packets_per_window,
             source_file=source_file,
+            origin_time=origin_time,
         )
     )
 
@@ -130,6 +133,7 @@ def iter_window_capture_file(
     stride_seconds: float,
     include_partial_final_window: bool = True,
     min_packets_per_window: int = 1,
+    origin_time: float | None = None,
 ) -> Iterator[PacketWindow]:
     yield from iter_windows(
         packets=iter_packet_records(path),
@@ -138,6 +142,7 @@ def iter_window_capture_file(
         include_partial_final_window=include_partial_final_window,
         min_packets_per_window=min_packets_per_window,
         source_file=path,
+        origin_time=origin_time,
     )
 
 
@@ -147,6 +152,7 @@ def window_capture_file(
     stride_seconds: float,
     include_partial_final_window: bool = True,
     min_packets_per_window: int = 1,
+    origin_time: float | None = None,
 ) -> list[PacketWindow]:
     return list(
         iter_window_capture_file(
@@ -155,5 +161,6 @@ def window_capture_file(
             stride_seconds=stride_seconds,
             include_partial_final_window=include_partial_final_window,
             min_packets_per_window=min_packets_per_window,
+            origin_time=origin_time,
         )
     )

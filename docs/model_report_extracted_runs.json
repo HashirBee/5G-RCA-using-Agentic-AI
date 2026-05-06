@@ -1,0 +1,824 @@
+{
+  "experiments": {
+    "475153422511226837": [
+      {
+        "run_id": "00a2f3c595fc407fac60adb5d8bcfd2d",
+        "run_name": "random_forest",
+        "parent": "56a1cf2e3571463d97fdf424fa6aa117",
+        "start_time": 1776468136951,
+        "end_time": 1776468150740,
+        "status": 3,
+        "params": {
+          "candidate_name": "random_forest",
+          "model_class": "RandomForestClassifier",
+          "model_name": "random_forest",
+          "training_stage": "baseline"
+        },
+        "metrics": {
+          "eval_accuracy": 0.9586206896551724,
+          "eval_average_precision_macro": 0.98780204840661,
+          "eval_balanced_accuracy": 0.9531370047177788,
+          "eval_macro_f1": 0.9631416969246839,
+          "eval_macro_precision": 0.9755623332062524,
+          "eval_macro_recall": 0.9531370047177788,
+          "eval_roc_auc_ovr_macro": 0.992409514744366,
+          "eval_weighted_f1": 0.9582677648905591,
+          "eval_weighted_precision": 0.9607630641408231,
+          "eval_weighted_recall": 0.9586206896551724
+        },
+        "artifact_uri": "file:///D:/Google%20Drive/LSBU/Dissertation/Code/5G-RCA-using-Agentic-AI/mlruns/475153422511226837/00a2f3c595fc407fac60adb5d8bcfd2d/artifacts"
+      },
+      {
+        "run_id": "051be9c6830945e8ab4fd4fb1f6000e6",
+        "run_name": "window_classifier_benchmark_20260428_141120",
+        "parent": null,
+        "start_time": 1777385482531,
+        "end_time": 1777385794987,
+        "status": 3,
+        "params": {
+          "audit_csv": "training_window_audit_augmented.csv",
+          "best_model_name": "extra_trees_tuned",
+          "description_column_skipped": "description",
+          "eval_row_count": "725",
+          "eval_size": "0.2",
+          "features_csv": "training_features_augmented.csv",
+          "feature_count": "49",
+          "primary_metric": "macro_f1",
+          "random_state": "42",
+          "target_column": "class",
+          "test_row_count": "363",
+          "test_size": "0.1",
+          "train_row_count": "2533",
+          "train_size": "0.7",
+          "tuning_cv_folds": "5",
+          "tuning_iterations": "16",
+          "tuning_top_n": "2"
+        },
+        "metrics": {
+          "best_eval_macro_f1": 0.970202399983661,
+          "best_test_macro_f1": 0.9626683170834506
+        },
+        "artifact_uri": "file:///D:/Google%20Drive/LSBU/Dissertation/Code/5G-RCA-using-Agentic-AI/mlruns/475153422511226837/051be9c6830945e8ab4fd4fb1f6000e6/artifacts"
+      },
+      {
+        "run_id": "05b62328f8c24f58b18426aa7f00a341",
+        "run_name": "hist_gradient_boosting_tuned",
+        "parent": "56a1cf2e3571463d97fdf424fa6aa117",
+        "start_time": 1776468368381,
+        "end_time": 1776468378593,
+        "status": 3,
+        "params": {
+          "candidate_name": "hist_gradient_boosting_tuned",
+          "model_class": "HistGradientBoostingClassifier",
+          "model_name": "hist_gradient_boosting",
+          "training_stage": "tuned",
+          "tuning_cv_folds": "5",
+          "tuning_iterations": "16"
+        },
+        "metrics": {
+          "cv_best_macro_f1": NaN,
+          "eval_accuracy": 0.9641379310344828,
+          "eval_average_precision_macro": 0.987833498881344,
+          "eval_balanced_accuracy": 0.9580936342097243,
+          "eval_macro_f1": 0.9649200426937684,
+          "eval_macro_precision": 0.9734608732014217,
+          "eval_macro_recall": 0.9580936342097243,
+          "eval_roc_auc_ovr_macro": 0.9917125443583731,
+          "eval_weighted_f1": 0.963890882422484,
+          "eval_weighted_precision": 0.9657758276589595,
+          "eval_weighted_recall": 0.9641379310344828
+        },
+        "artifact_uri": "file:///D:/Google%20Drive/LSBU/Dissertation/Code/5G-RCA-using-Agentic-AI/mlruns/475153422511226837/05b62328f8c24f58b18426aa7f00a341/artifacts"
+      },
+      {
+        "run_id": "0679873a06774c0e875cb72b5d8e5788",
+        "run_name": "window_classifier_benchmark_20260417_223445",
+        "parent": null,
+        "start_time": 1776465286915,
+        "end_time": 1776465366538,
+        "status": 3,
+        "params": {
+          "audit_csv": "training_window_audit_augmented.csv",
+          "best_model_name": "random_forest",
+          "description_column_skipped": "description",
+          "eval_row_count": "725",
+          "eval_size": "0.2",
+          "features_csv": "training_features_augmented.csv",
+          "feature_count": "49",
+          "primary_metric": "macro_f1",
+          "random_state": "42",
+          "target_column": "class",
+          "test_row_count": "363",
+          "test_size": "0.1",
+          "train_row_count": "3700",
+          "train_size": "0.7"
+        },
+        "metrics": {
+          "best_eval_macro_f1": 0.9691338527197999
+        },
+        "artifact_uri": "file:///D:/Google%20Drive/LSBU/Dissertation/Code/5G-RCA-using-Agentic-AI/mlruns/475153422511226837/0679873a06774c0e875cb72b5d8e5788/artifacts"
+      },
+      {
+        "run_id": "0ccbbde64bbd488d8c8a0a87074a7dff",
+        "run_name": "extra_trees_tuned_final_test",
+        "parent": "051be9c6830945e8ab4fd4fb1f6000e6",
+        "start_time": 1777385781226,
+        "end_time": 1777385794954,
+        "status": 3,
+        "params": {
+          "selected_candidate_name": "extra_trees_tuned",
+          "selected_model_name": "extra_trees",
+          "selected_stage": "tuned"
+        },
+        "metrics": {
+          "selected_eval_primary_metric": 0.970202399983661,
+          "test_accuracy": 0.9724517906336089,
+          "test_average_precision_macro": 0.9862624652587432,
+          "test_balanced_accuracy": 0.9442545109211776,
+          "test_macro_f1": 0.9626683170834506,
+          "test_macro_precision": 0.9842767295597484,
+          "test_macro_recall": 0.9442545109211776,
+          "test_roc_auc_ovr_macro": 0.9920418472951432,
+          "test_weighted_f1": 0.9722748769108261,
+          "test_weighted_precision": 0.9737512344716461,
+          "test_weighted_recall": 0.9724517906336089
+        },
+        "artifact_uri": "file:///D:/Google%20Drive/LSBU/Dissertation/Code/5G-RCA-using-Agentic-AI/mlruns/475153422511226837/0ccbbde64bbd488d8c8a0a87074a7dff/artifacts"
+      },
+      {
+        "run_id": "1a4c7d428fc2493f86a411fe579994e1",
+        "run_name": "hist_gradient_boosting_tuned",
+        "parent": "df2edbba77934a419083e655c12c6b28",
+        "start_time": 1776468737859,
+        "end_time": 1776468748886,
+        "status": 3,
+        "params": {
+          "candidate_name": "hist_gradient_boosting_tuned",
+          "model_class": "HistGradientBoostingClassifier",
+          "model_name": "hist_gradient_boosting",
+          "training_stage": "tuned",
+          "tuning_cv_folds": "5",
+          "tuning_iterations": "16"
+        },
+        "metrics": {
+          "cv_best_macro_f1": 0.962181907294753,
+          "eval_accuracy": 0.9613793103448276,
+          "eval_average_precision_macro": 0.9871193366510388,
+          "eval_balanced_accuracy": 0.95602734697735,
+          "eval_macro_f1": 0.9653251662401369,
+          "eval_macro_precision": 0.9764059265990207,
+          "eval_macro_recall": 0.95602734697735,
+          "eval_roc_auc_ovr_macro": 0.9912229963715716,
+          "eval_weighted_f1": 0.9611130496263697,
+          "eval_weighted_precision": 0.9628906662071056,
+          "eval_weighted_recall": 0.9613793103448276
+        },
+        "artifact_uri": "file:///D:/Google%20Drive/LSBU/Dissertation/Code/5G-RCA-using-Agentic-AI/mlruns/475153422511226837/1a4c7d428fc2493f86a411fe579994e1/artifacts"
+      },
+      {
+        "run_id": "3ba8d1f546644463aae5f4ee07c5c738",
+        "run_name": "hist_gradient_boosting",
+        "parent": "56a1cf2e3571463d97fdf424fa6aa117",
+        "start_time": 1776468195776,
+        "end_time": 1776468206091,
+        "status": 3,
+        "params": {
+          "candidate_name": "hist_gradient_boosting",
+          "model_class": "HistGradientBoostingClassifier",
+          "model_name": "hist_gradient_boosting",
+          "training_stage": "baseline"
+        },
+        "metrics": {
+          "eval_accuracy": 0.9627586206896551,
+          "eval_average_precision_macro": 0.9874781348222513,
+          "eval_balanced_accuracy": 0.9572665043503363,
+          "eval_macro_f1": 0.9663917381308685,
+          "eval_macro_precision": 0.977160406331207,
+          "eval_macro_recall": 0.9572665043503363,
+          "eval_roc_auc_ovr_macro": 0.9912026461912916,
+          "eval_weighted_f1": 0.9625162060094593,
+          "eval_weighted_precision": 0.9641398470148342,
+          "eval_weighted_recall": 0.9627586206896551
+        },
+        "artifact_uri": "file:///D:/Google%20Drive/LSBU/Dissertation/Code/5G-RCA-using-Agentic-AI/mlruns/475153422511226837/3ba8d1f546644463aae5f4ee07c5c738/artifacts"
+      },
+      {
+        "run_id": "3ccfb74db26548fb8e78d654cad7b642",
+        "run_name": "rbf_svc",
+        "parent": "0679873a06774c0e875cb72b5d8e5788",
+        "start_time": 1776465362024,
+        "end_time": 1776465366315,
+        "status": 3,
+        "params": {
+          "model_class": "SVC",
+          "model_name": "rbf_svc"
+        },
+        "metrics": {
+          "eval_accuracy": 0.9558620689655173,
+          "eval_average_precision_macro": 0.976882975545954,
+          "eval_balanced_accuracy": 0.9510707174854045,
+          "eval_macro_f1": 0.9587692663872817,
+          "eval_macro_precision": 0.9690104769729322,
+          "eval_macro_recall": 0.9510707174854045,
+          "eval_roc_auc_ovr_macro": 0.9839028759015677,
+          "eval_weighted_f1": 0.9555265375660872,
+          "eval_weighted_precision": 0.9583698688266326,
+          "eval_weighted_recall": 0.9558620689655173,
+          "test_accuracy": 0.9669421487603306,
+          "test_average_precision_macro": 0.9783937707196854,
+          "test_balanced_accuracy": 0.9504865871202505,
+          "test_macro_f1": 0.9642821846074418,
+          "test_macro_precision": 0.9800797305997128,
+          "test_macro_recall": 0.9504865871202505,
+          "test_roc_auc_ovr_macro": 0.9853782593501207,
+          "test_weighted_f1": 0.9668106219848669,
+          "test_weighted_precision": 0.9681980049546669,
+          "test_weighted_recall": 0.9669421487603306
+        },
+        "artifact_uri": "file:///D:/Google%20Drive/LSBU/Dissertation/Code/5G-RCA-using-Agentic-AI/mlruns/475153422511226837/3ccfb74db26548fb8e78d654cad7b642/artifacts"
+      },
+      {
+        "run_id": "3e6bc2f3d3d04a10afaa8ff3ae3d0505",
+        "run_name": "rbf_svc",
+        "parent": "df2edbba77934a419083e655c12c6b28",
+        "start_time": 1776468583237,
+        "end_time": 1776468593018,
+        "status": 3,
+        "params": {
+          "candidate_name": "rbf_svc",
+          "model_class": "SVC",
+          "model_name": "rbf_svc",
+          "training_stage": "baseline"
+        },
+        "metrics": {
+          "eval_accuracy": 0.9544827586206897,
+          "eval_average_precision_macro": 0.9783775675095159,
+          "eval_balanced_accuracy": 0.9498315601124182,
+          "eval_macro_f1": 0.9574646349456638,
+          "eval_macro_precision": 0.9676330665046127,
+          "eval_macro_recall": 0.9498315601124182,
+          "eval_roc_auc_ovr_macro": 0.9843621927832434,
+          "eval_weighted_f1": 0.9540743478096934,
+          "eval_weighted_precision": 0.956836668484655,
+          "eval_weighted_recall": 0.9544827586206897
+        },
+        "artifact_uri": "file:///D:/Google%20Drive/LSBU/Dissertation/Code/5G-RCA-using-Agentic-AI/mlruns/475153422511226837/3e6bc2f3d3d04a10afaa8ff3ae3d0505/artifacts"
+      },
+      {
+        "run_id": "43ce2612890e42498bd771249d142213",
+        "run_name": "hist_gradient_boosting_tuned",
+        "parent": "051be9c6830945e8ab4fd4fb1f6000e6",
+        "start_time": 1777385666284,
+        "end_time": 1777385676950,
+        "status": 3,
+        "params": {
+          "candidate_name": "hist_gradient_boosting_tuned",
+          "model_class": "HistGradientBoostingClassifier",
+          "model_name": "hist_gradient_boosting",
+          "training_stage": "tuned",
+          "tuning_cv_folds": "5",
+          "tuning_iterations": "16"
+        },
+        "metrics": {
+          "cv_best_macro_f1": 0.962181907294753,
+          "eval_accuracy": 0.9613793103448276,
+          "eval_average_precision_macro": 0.9871193366510388,
+          "eval_balanced_accuracy": 0.95602734697735,
+          "eval_macro_f1": 0.9653251662401369,
+          "eval_macro_precision": 0.9764059265990207,
+          "eval_macro_recall": 0.95602734697735,
+          "eval_roc_auc_ovr_macro": 0.9912229963715716,
+          "eval_weighted_f1": 0.9611130496263697,
+          "eval_weighted_precision": 0.9628906662071056,
+          "eval_weighted_recall": 0.9613793103448276
+        },
+        "artifact_uri": "file:///D:/Google%20Drive/LSBU/Dissertation/Code/5G-RCA-using-Agentic-AI/mlruns/475153422511226837/43ce2612890e42498bd771249d142213/artifacts"
+      },
+      {
+        "run_id": "4e50c28512eb4339833d98b02ec44328",
+        "run_name": "random_forest",
+        "parent": "051be9c6830945e8ab4fd4fb1f6000e6",
+        "start_time": 1777385489931,
+        "end_time": 1777385518967,
+        "status": 3,
+        "params": {
+          "candidate_name": "random_forest",
+          "model_class": "RandomForestClassifier",
+          "model_name": "random_forest",
+          "training_stage": "baseline"
+        },
+        "metrics": {
+          "eval_accuracy": 0.9586206896551724,
+          "eval_average_precision_macro": 0.98780204840661,
+          "eval_balanced_accuracy": 0.9531370047177788,
+          "eval_macro_f1": 0.9631416969246839,
+          "eval_macro_precision": 0.9755623332062524,
+          "eval_macro_recall": 0.9531370047177788,
+          "eval_roc_auc_ovr_macro": 0.992409514744366,
+          "eval_weighted_f1": 0.9582677648905591,
+          "eval_weighted_precision": 0.9607630641408231,
+          "eval_weighted_recall": 0.9586206896551724
+        },
+        "artifact_uri": "file:///D:/Google%20Drive/LSBU/Dissertation/Code/5G-RCA-using-Agentic-AI/mlruns/475153422511226837/4e50c28512eb4339833d98b02ec44328/artifacts"
+      },
+      {
+        "run_id": "4ffb073d0d2b4a5697ea02bea25e7912",
+        "run_name": "hist_gradient_boosting",
+        "parent": "051be9c6830945e8ab4fd4fb1f6000e6",
+        "start_time": 1777385559213,
+        "end_time": 1777385566301,
+        "status": 3,
+        "params": {
+          "candidate_name": "hist_gradient_boosting",
+          "model_class": "HistGradientBoostingClassifier",
+          "model_name": "hist_gradient_boosting",
+          "training_stage": "baseline"
+        },
+        "metrics": {
+          "eval_accuracy": 0.9627586206896551,
+          "eval_average_precision_macro": 0.9874781348222513,
+          "eval_balanced_accuracy": 0.9572665043503363,
+          "eval_macro_f1": 0.9663917381308685,
+          "eval_macro_precision": 0.977160406331207,
+          "eval_macro_recall": 0.9572665043503363,
+          "eval_roc_auc_ovr_macro": 0.9912026461912916,
+          "eval_weighted_f1": 0.9625162060094593,
+          "eval_weighted_precision": 0.9641398470148342,
+          "eval_weighted_recall": 0.9627586206896551
+        },
+        "artifact_uri": "file:///D:/Google%20Drive/LSBU/Dissertation/Code/5G-RCA-using-Agentic-AI/mlruns/475153422511226837/4ffb073d0d2b4a5697ea02bea25e7912/artifacts"
+      },
+      {
+        "run_id": "56a1cf2e3571463d97fdf424fa6aa117",
+        "run_name": "window_classifier_benchmark_20260417_232209",
+        "parent": null,
+        "start_time": 1776468130814,
+        "end_time": null,
+        "status": 1,
+        "params": {
+          "audit_csv": "training_window_audit_augmented.csv",
+          "description_column_skipped": "description",
+          "eval_row_count": "725",
+          "eval_size": "0.2",
+          "features_csv": "training_features_augmented.csv",
+          "feature_count": "49",
+          "primary_metric": "macro_f1",
+          "random_state": "42",
+          "target_column": "class",
+          "test_row_count": "363",
+          "test_size": "0.1",
+          "train_row_count": "2533",
+          "train_size": "0.7",
+          "tuning_cv_folds": "5",
+          "tuning_iterations": "16",
+          "tuning_top_n": "2"
+        },
+        "metrics": {},
+        "artifact_uri": "file:///D:/Google%20Drive/LSBU/Dissertation/Code/5G-RCA-using-Agentic-AI/mlruns/475153422511226837/56a1cf2e3571463d97fdf424fa6aa117/artifacts"
+      },
+      {
+        "run_id": "60b9d3338aeb482db525a348a64729ad",
+        "run_name": "random_forest",
+        "parent": "df2edbba77934a419083e655c12c6b28",
+        "start_time": 1776468514770,
+        "end_time": 1776468528387,
+        "status": 3,
+        "params": {
+          "candidate_name": "random_forest",
+          "model_class": "RandomForestClassifier",
+          "model_name": "random_forest",
+          "training_stage": "baseline"
+        },
+        "metrics": {
+          "eval_accuracy": 0.9586206896551724,
+          "eval_average_precision_macro": 0.98780204840661,
+          "eval_balanced_accuracy": 0.9531370047177788,
+          "eval_macro_f1": 0.9631416969246839,
+          "eval_macro_precision": 0.9755623332062524,
+          "eval_macro_recall": 0.9531370047177788,
+          "eval_roc_auc_ovr_macro": 0.992409514744366,
+          "eval_weighted_f1": 0.9582677648905591,
+          "eval_weighted_precision": 0.9607630641408231,
+          "eval_weighted_recall": 0.9586206896551724
+        },
+        "artifact_uri": "file:///D:/Google%20Drive/LSBU/Dissertation/Code/5G-RCA-using-Agentic-AI/mlruns/475153422511226837/60b9d3338aeb482db525a348a64729ad/artifacts"
+      },
+      {
+        "run_id": "6202795a22f0433c9504224a64b17b78",
+        "run_name": "extra_trees_tuned",
+        "parent": "051be9c6830945e8ab4fd4fb1f6000e6",
+        "start_time": 1777385759392,
+        "end_time": 1777385773605,
+        "status": 3,
+        "params": {
+          "candidate_name": "extra_trees_tuned",
+          "model_class": "ExtraTreesClassifier",
+          "model_name": "extra_trees",
+          "training_stage": "tuned",
+          "tuning_cv_folds": "5",
+          "tuning_iterations": "16"
+        },
+        "metrics": {
+          "cv_best_macro_f1": 0.9656400347445832,
+          "eval_accuracy": 0.9641379310344828,
+          "eval_average_precision_macro": 0.9886341591730323,
+          "eval_balanced_accuracy": 0.9631437850128387,
+          "eval_macro_f1": 0.970202399983661,
+          "eval_macro_precision": 0.9791289833273039,
+          "eval_macro_recall": 0.9631437850128387,
+          "eval_roc_auc_ovr_macro": 0.9924588739154148,
+          "eval_weighted_f1": 0.9638798472862228,
+          "eval_weighted_precision": 0.9659471121239518,
+          "eval_weighted_recall": 0.9641379310344828
+        },
+        "artifact_uri": "file:///D:/Google%20Drive/LSBU/Dissertation/Code/5G-RCA-using-Agentic-AI/mlruns/475153422511226837/6202795a22f0433c9504224a64b17b78/artifacts"
+      },
+      {
+        "run_id": "6823fdd5de854067a02a964a9e81724b",
+        "run_name": "random_forest",
+        "parent": "0679873a06774c0e875cb72b5d8e5788",
+        "start_time": 1776465304190,
+        "end_time": 1776465321896,
+        "status": 3,
+        "params": {
+          "model_class": "RandomForestClassifier",
+          "model_name": "random_forest"
+        },
+        "metrics": {
+          "eval_accuracy": 0.9627586206896551,
+          "eval_average_precision_macro": 0.9895801560824248,
+          "eval_balanced_accuracy": 0.9619046276398523,
+          "eval_macro_f1": 0.9691338527197999,
+          "eval_macro_precision": 0.9783902345985123,
+          "eval_macro_recall": 0.9619046276398523,
+          "eval_roc_auc_ovr_macro": 0.9930309928005571,
+          "eval_weighted_f1": 0.9624749950183489,
+          "eval_weighted_precision": 0.9647182515932574,
+          "eval_weighted_recall": 0.9627586206896551,
+          "test_accuracy": 0.9641873278236914,
+          "test_average_precision_macro": 0.9868943786251637,
+          "test_balanced_accuracy": 0.9384850450857051,
+          "test_macro_f1": 0.9514341567006386,
+          "test_macro_precision": 0.9661293773038442,
+          "test_macro_recall": 0.9384850450857051,
+          "test_roc_auc_ovr_macro": 0.9937529751548936,
+          "test_weighted_f1": 0.9640272028264084,
+          "test_weighted_precision": 0.9650996514585755,
+          "test_weighted_recall": 0.9641873278236914
+        },
+        "artifact_uri": "file:///D:/Google%20Drive/LSBU/Dissertation/Code/5G-RCA-using-Agentic-AI/mlruns/475153422511226837/6823fdd5de854067a02a964a9e81724b/artifacts"
+      },
+      {
+        "run_id": "954ad4b99be34a0f844b5bfcecbea40a",
+        "run_name": "extra_trees",
+        "parent": "051be9c6830945e8ab4fd4fb1f6000e6",
+        "start_time": 1777385524485,
+        "end_time": 1777385533824,
+        "status": 3,
+        "params": {
+          "candidate_name": "extra_trees",
+          "model_class": "ExtraTreesClassifier",
+          "model_name": "extra_trees",
+          "training_stage": "baseline"
+        },
+        "metrics": {
+          "eval_accuracy": 0.9586206896551724,
+          "eval_average_precision_macro": 0.9871175101514741,
+          "eval_balanced_accuracy": 0.9535490322313773,
+          "eval_macro_f1": 0.9634122767634441,
+          "eval_macro_precision": 0.975522889808604,
+          "eval_macro_recall": 0.9535490322313773,
+          "eval_roc_auc_ovr_macro": 0.992277286652755,
+          "eval_weighted_f1": 0.9583390658382271,
+          "eval_weighted_precision": 0.9606911052822381,
+          "eval_weighted_recall": 0.9586206896551724
+        },
+        "artifact_uri": "file:///D:/Google%20Drive/LSBU/Dissertation/Code/5G-RCA-using-Agentic-AI/mlruns/475153422511226837/954ad4b99be34a0f844b5bfcecbea40a/artifacts"
+      },
+      {
+        "run_id": "97e57ce0aa73479b80bdae79dd2d8cf3",
+        "run_name": "extra_trees",
+        "parent": "df2edbba77934a419083e655c12c6b28",
+        "start_time": 1776468533932,
+        "end_time": 1776468544502,
+        "status": 3,
+        "params": {
+          "candidate_name": "extra_trees",
+          "model_class": "ExtraTreesClassifier",
+          "model_name": "extra_trees",
+          "training_stage": "baseline"
+        },
+        "metrics": {
+          "eval_accuracy": 0.9586206896551724,
+          "eval_average_precision_macro": 0.9871175101514741,
+          "eval_balanced_accuracy": 0.9535490322313773,
+          "eval_macro_f1": 0.9634122767634441,
+          "eval_macro_precision": 0.975522889808604,
+          "eval_macro_recall": 0.9535490322313773,
+          "eval_roc_auc_ovr_macro": 0.992277286652755,
+          "eval_weighted_f1": 0.9583390658382271,
+          "eval_weighted_precision": 0.9606911052822381,
+          "eval_weighted_recall": 0.9586206896551724
+        },
+        "artifact_uri": "file:///D:/Google%20Drive/LSBU/Dissertation/Code/5G-RCA-using-Agentic-AI/mlruns/475153422511226837/97e57ce0aa73479b80bdae79dd2d8cf3/artifacts"
+      },
+      {
+        "run_id": "9857f9bf2526498599311b92a63d03fa",
+        "run_name": "extra_trees_tuned",
+        "parent": "56a1cf2e3571463d97fdf424fa6aa117",
+        "start_time": 1776468443864,
+        "end_time": null,
+        "status": 1,
+        "params": {
+          "candidate_name": "extra_trees_tuned",
+          "model_class": "ExtraTreesClassifier",
+          "model_name": "extra_trees",
+          "training_stage": "tuned",
+          "tuning_cv_folds": "5",
+          "tuning_iterations": "16"
+        },
+        "metrics": {
+          "cv_best_macro_f1": NaN,
+          "eval_accuracy": 0.9613793103448276,
+          "eval_average_precision_macro": 0.988824400345034,
+          "eval_balanced_accuracy": 0.9602534427532673,
+          "eval_macro_f1": 0.9680218252012871,
+          "eval_macro_precision": 0.9783449342614076,
+          "eval_macro_recall": 0.9602534427532673,
+          "eval_roc_auc_ovr_macro": 0.992812408434237,
+          "eval_weighted_f1": 0.9610371790832398,
+          "eval_weighted_precision": 0.9638883110648853,
+          "eval_weighted_recall": 0.9613793103448276
+        },
+        "artifact_uri": "file:///D:/Google%20Drive/LSBU/Dissertation/Code/5G-RCA-using-Agentic-AI/mlruns/475153422511226837/9857f9bf2526498599311b92a63d03fa/artifacts"
+      },
+      {
+        "run_id": "b25fb22255bb48da9651070e2d3cdaee",
+        "run_name": "extra_trees",
+        "parent": "0679873a06774c0e875cb72b5d8e5788",
+        "start_time": 1776465327682,
+        "end_time": 1776465333116,
+        "status": 3,
+        "params": {
+          "model_class": "ExtraTreesClassifier",
+          "model_name": "extra_trees"
+        },
+        "metrics": {
+          "eval_accuracy": 0.96,
+          "eval_average_precision_macro": 0.9884272275579659,
+          "eval_balanced_accuracy": 0.9547881896043636,
+          "eval_macro_f1": 0.9644814442350457,
+          "eval_macro_precision": 0.9762619355165514,
+          "eval_macro_recall": 0.9547881896043636,
+          "eval_roc_auc_ovr_macro": 0.9924958619576779,
+          "eval_weighted_f1": 0.9597435559026012,
+          "eval_weighted_precision": 0.9619173943914754,
+          "eval_weighted_recall": 0.96,
+          "test_accuracy": 0.9586776859504132,
+          "test_average_precision_macro": 0.9805842768043266,
+          "test_balanced_accuracy": 0.9248333380346582,
+          "test_macro_f1": 0.9365137951613643,
+          "test_macro_precision": 0.9495501574448942,
+          "test_macro_recall": 0.9248333380346582,
+          "test_roc_auc_ovr_macro": 0.9904450329919716,
+          "test_weighted_f1": 0.958465100732507,
+          "test_weighted_precision": 0.9590215738541096,
+          "test_weighted_recall": 0.9586776859504132
+        },
+        "artifact_uri": "file:///D:/Google%20Drive/LSBU/Dissertation/Code/5G-RCA-using-Agentic-AI/mlruns/475153422511226837/b25fb22255bb48da9651070e2d3cdaee/artifacts"
+      },
+      {
+        "run_id": "b76ac3f9473942e68f05de4a828f6b3d",
+        "run_name": "extra_trees_tuned",
+        "parent": "df2edbba77934a419083e655c12c6b28",
+        "start_time": 1776468823357,
+        "end_time": 1776468834100,
+        "status": 3,
+        "params": {
+          "candidate_name": "extra_trees_tuned",
+          "model_class": "ExtraTreesClassifier",
+          "model_name": "extra_trees",
+          "training_stage": "tuned",
+          "tuning_cv_folds": "5",
+          "tuning_iterations": "16"
+        },
+        "metrics": {
+          "cv_best_macro_f1": 0.9656400347445832,
+          "eval_accuracy": 0.9641379310344828,
+          "eval_average_precision_macro": 0.9886341591730323,
+          "eval_balanced_accuracy": 0.9631437850128387,
+          "eval_macro_f1": 0.970202399983661,
+          "eval_macro_precision": 0.9791289833273039,
+          "eval_macro_recall": 0.9631437850128387,
+          "eval_roc_auc_ovr_macro": 0.9924588739154148,
+          "eval_weighted_f1": 0.9638798472862228,
+          "eval_weighted_precision": 0.9659471121239518,
+          "eval_weighted_recall": 0.9641379310344828
+        },
+        "artifact_uri": "file:///D:/Google%20Drive/LSBU/Dissertation/Code/5G-RCA-using-Agentic-AI/mlruns/475153422511226837/b76ac3f9473942e68f05de4a828f6b3d/artifacts"
+      },
+      {
+        "run_id": "d0e77bb2d66a4900b59c7086eca775ee",
+        "run_name": "hist_gradient_boosting",
+        "parent": "df2edbba77934a419083e655c12c6b28",
+        "start_time": 1776468570093,
+        "end_time": 1776468580271,
+        "status": 3,
+        "params": {
+          "candidate_name": "hist_gradient_boosting",
+          "model_class": "HistGradientBoostingClassifier",
+          "model_name": "hist_gradient_boosting",
+          "training_stage": "baseline"
+        },
+        "metrics": {
+          "eval_accuracy": 0.9627586206896551,
+          "eval_average_precision_macro": 0.9874781348222513,
+          "eval_balanced_accuracy": 0.9572665043503363,
+          "eval_macro_f1": 0.9663917381308685,
+          "eval_macro_precision": 0.977160406331207,
+          "eval_macro_recall": 0.9572665043503363,
+          "eval_roc_auc_ovr_macro": 0.9912026461912916,
+          "eval_weighted_f1": 0.9625162060094593,
+          "eval_weighted_precision": 0.9641398470148342,
+          "eval_weighted_recall": 0.9627586206896551
+        },
+        "artifact_uri": "file:///D:/Google%20Drive/LSBU/Dissertation/Code/5G-RCA-using-Agentic-AI/mlruns/475153422511226837/d0e77bb2d66a4900b59c7086eca775ee/artifacts"
+      },
+      {
+        "run_id": "d42a6a34c1ad4955aa9594e24136c3a5",
+        "run_name": "rbf_svc",
+        "parent": "56a1cf2e3571463d97fdf424fa6aa117",
+        "start_time": 1776468208963,
+        "end_time": 1776468218865,
+        "status": 3,
+        "params": {
+          "candidate_name": "rbf_svc",
+          "model_class": "SVC",
+          "model_name": "rbf_svc",
+          "training_stage": "baseline"
+        },
+        "metrics": {
+          "eval_accuracy": 0.9544827586206897,
+          "eval_average_precision_macro": 0.9783775675095159,
+          "eval_balanced_accuracy": 0.9498315601124182,
+          "eval_macro_f1": 0.9574646349456638,
+          "eval_macro_precision": 0.9676330665046127,
+          "eval_macro_recall": 0.9498315601124182,
+          "eval_roc_auc_ovr_macro": 0.9843621927832434,
+          "eval_weighted_f1": 0.9540743478096934,
+          "eval_weighted_precision": 0.956836668484655,
+          "eval_weighted_recall": 0.9544827586206897
+        },
+        "artifact_uri": "file:///D:/Google%20Drive/LSBU/Dissertation/Code/5G-RCA-using-Agentic-AI/mlruns/475153422511226837/d42a6a34c1ad4955aa9594e24136c3a5/artifacts"
+      },
+      {
+        "run_id": "df2edbba77934a419083e655c12c6b28",
+        "run_name": "window_classifier_benchmark_20260417_232827",
+        "parent": null,
+        "start_time": 1776468508640,
+        "end_time": 1776468849601,
+        "status": 3,
+        "params": {
+          "audit_csv": "training_window_audit_augmented.csv",
+          "best_model_name": "extra_trees_tuned",
+          "description_column_skipped": "description",
+          "eval_row_count": "725",
+          "eval_size": "0.2",
+          "features_csv": "training_features_augmented.csv",
+          "feature_count": "49",
+          "primary_metric": "macro_f1",
+          "random_state": "42",
+          "target_column": "class",
+          "test_row_count": "363",
+          "test_size": "0.1",
+          "train_row_count": "2533",
+          "train_size": "0.7",
+          "tuning_cv_folds": "5",
+          "tuning_iterations": "16",
+          "tuning_top_n": "2"
+        },
+        "metrics": {
+          "best_eval_macro_f1": 0.970202399983661,
+          "best_test_macro_f1": 0.9626683170834506
+        },
+        "artifact_uri": "file:///D:/Google%20Drive/LSBU/Dissertation/Code/5G-RCA-using-Agentic-AI/mlruns/475153422511226837/df2edbba77934a419083e655c12c6b28/artifacts"
+      },
+      {
+        "run_id": "e99d6dfb55e44e49a4c8b540821a7bd7",
+        "run_name": "extra_trees",
+        "parent": "56a1cf2e3571463d97fdf424fa6aa117",
+        "start_time": 1776468156584,
+        "end_time": 1776468167404,
+        "status": 3,
+        "params": {
+          "candidate_name": "extra_trees",
+          "model_class": "ExtraTreesClassifier",
+          "model_name": "extra_trees",
+          "training_stage": "baseline"
+        },
+        "metrics": {
+          "eval_accuracy": 0.9586206896551724,
+          "eval_average_precision_macro": 0.9871175101514741,
+          "eval_balanced_accuracy": 0.9535490322313773,
+          "eval_macro_f1": 0.9634122767634441,
+          "eval_macro_precision": 0.975522889808604,
+          "eval_macro_recall": 0.9535490322313773,
+          "eval_roc_auc_ovr_macro": 0.992277286652755,
+          "eval_weighted_f1": 0.9583390658382271,
+          "eval_weighted_precision": 0.9606911052822381,
+          "eval_weighted_recall": 0.9586206896551724
+        },
+        "artifact_uri": "file:///D:/Google%20Drive/LSBU/Dissertation/Code/5G-RCA-using-Agentic-AI/mlruns/475153422511226837/e99d6dfb55e44e49a4c8b540821a7bd7/artifacts"
+      },
+      {
+        "run_id": "f08a602cd4de4205afae51f1481bcc3d",
+        "run_name": "rbf_svc",
+        "parent": "051be9c6830945e8ab4fd4fb1f6000e6",
+        "start_time": 1777385567633,
+        "end_time": 1777385574929,
+        "status": 3,
+        "params": {
+          "candidate_name": "rbf_svc",
+          "model_class": "SVC",
+          "model_name": "rbf_svc",
+          "training_stage": "baseline"
+        },
+        "metrics": {
+          "eval_accuracy": 0.9544827586206897,
+          "eval_average_precision_macro": 0.9783775675095159,
+          "eval_balanced_accuracy": 0.9498315601124182,
+          "eval_macro_f1": 0.9574646349456638,
+          "eval_macro_precision": 0.9676330665046127,
+          "eval_macro_recall": 0.9498315601124182,
+          "eval_roc_auc_ovr_macro": 0.9843621927832434,
+          "eval_weighted_f1": 0.9540743478096934,
+          "eval_weighted_precision": 0.956836668484655,
+          "eval_weighted_recall": 0.9544827586206897
+        },
+        "artifact_uri": "file:///D:/Google%20Drive/LSBU/Dissertation/Code/5G-RCA-using-Agentic-AI/mlruns/475153422511226837/f08a602cd4de4205afae51f1481bcc3d/artifacts"
+      },
+      {
+        "run_id": "f1b6bb215afb42e99e86c95b8a6a3c35",
+        "run_name": "hist_gradient_boosting",
+        "parent": "0679873a06774c0e875cb72b5d8e5788",
+        "start_time": 1776465354108,
+        "end_time": 1776465358566,
+        "status": 3,
+        "params": {
+          "model_class": "HistGradientBoostingClassifier",
+          "model_name": "hist_gradient_boosting"
+        },
+        "metrics": {
+          "eval_accuracy": 0.9613793103448276,
+          "eval_average_precision_macro": 0.9866687133086463,
+          "eval_balanced_accuracy": 0.9614895252940627,
+          "eval_macro_f1": 0.96814513132737,
+          "eval_macro_precision": 0.976359898798229,
+          "eval_macro_recall": 0.9614895252940627,
+          "eval_roc_auc_ovr_macro": 0.9908880117935407,
+          "eval_weighted_f1": 0.9611294660305472,
+          "eval_weighted_precision": 0.9628139108813716,
+          "eval_weighted_recall": 0.9613793103448276,
+          "test_accuracy": 0.9614325068870524,
+          "test_average_precision_macro": 0.9880466217168545,
+          "test_balanced_accuracy": 0.9384728216411385,
+          "test_macro_f1": 0.9494576138913277,
+          "test_macro_precision": 0.9615229416583531,
+          "test_macro_recall": 0.9384728216411385,
+          "test_roc_auc_ovr_macro": 0.9922540126755758,
+          "test_weighted_f1": 0.9612983857249163,
+          "test_weighted_precision": 0.9615186599787333,
+          "test_weighted_recall": 0.9614325068870524
+        },
+        "artifact_uri": "file:///D:/Google%20Drive/LSBU/Dissertation/Code/5G-RCA-using-Agentic-AI/mlruns/475153422511226837/f1b6bb215afb42e99e86c95b8a6a3c35/artifacts"
+      },
+      {
+        "run_id": "fb97ea1faee54dd38d215ff0d39b126c",
+        "run_name": "extra_trees_tuned_final_test",
+        "parent": "df2edbba77934a419083e655c12c6b28",
+        "start_time": 1776468840141,
+        "end_time": 1776468849519,
+        "status": 3,
+        "params": {
+          "selected_candidate_name": "extra_trees_tuned",
+          "selected_model_name": "extra_trees",
+          "selected_stage": "tuned"
+        },
+        "metrics": {
+          "selected_eval_primary_metric": 0.970202399983661,
+          "test_accuracy": 0.9724517906336089,
+          "test_average_precision_macro": 0.9862624652587432,
+          "test_balanced_accuracy": 0.9442545109211776,
+          "test_macro_f1": 0.9626683170834506,
+          "test_macro_precision": 0.9842767295597484,
+          "test_macro_recall": 0.9442545109211776,
+          "test_roc_auc_ovr_macro": 0.9920418472951432,
+          "test_weighted_f1": 0.9722748769108261,
+          "test_weighted_precision": 0.9737512344716461,
+          "test_weighted_recall": 0.9724517906336089
+        },
+        "artifact_uri": "file:///D:/Google%20Drive/LSBU/Dissertation/Code/5G-RCA-using-Agentic-AI/mlruns/475153422511226837/fb97ea1faee54dd38d215ff0d39b126c/artifacts"
+      }
+    ]
+  }
+}

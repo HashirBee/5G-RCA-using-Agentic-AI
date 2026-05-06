@@ -1,0 +1,6 @@
+[console_scripts]
+fiveg-infer = inference.cli:main
+fiveg-preprocess = preprocessing.cli:main
+fiveg-rag-infer = RAG.cli:main
+fiveg-train = training.cli:main
+fiveg-webapp = webapp:main

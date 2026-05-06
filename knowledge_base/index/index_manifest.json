@@ -1,0 +1,103 @@
+{
+  "embedding_model": "models/gemini-embedding-001",
+  "chunk_size": 1800,
+  "chunk_overlap": 250,
+  "files": [
+    {
+      "path": "5G Core Fault Detection and Root Cause Analysis using Machine Learning and Generative AI.pdf",
+      "size": 440977,
+      "mtime_ns": 1770648223915298000,
+      "sha256": "d049c79ab1ef021ea12f707ffec345be7f1851554471bfecb59099ce5931c0f6"
+    },
+    {
+      "path": "An Open Approach to Autonomous Ran Fault Management.pdf",
+      "size": 2090801,
+      "mtime_ns": 1770648475728345000,
+      "sha256": "4f416d211324bb660e74ed14a1f30a32148b69168beac3dbc63de2f3c280b8dd"
+    },
+    {
+      "path": "Anomaly Detection and Failure Root Cause Analysis in (Micro)Service-Based Cloud Applications A Survey.pdf",
+      "size": 568663,
+      "mtime_ns": 1770648380072571900,
+      "sha256": "5026b13229f47fe2f5b10451e9fb50e1c0667208c842ce9a010f31233c8fd9d4"
+    },
+    {
+      "path": "Bottleneck Identification in Cloudified Mobile Networks Based on Distributed Telemetry.pdf",
+      "size": 2037094,
+      "mtime_ns": 1770648932567728600,
+      "sha256": "9a6038805063f7015ef4c993e7bede8ec706073323634bbbf1725724899db6cb"
+    },
+    {
+      "path": "ETSI TS 129 500.pdf",
+      "size": 222102,
+      "mtime_ns": 1770648682135296700,
+      "sha256": "4bd2b054d41b13575ed2a1a549409ec54e851e6cc98e85e9d08813368d9d34e7"
+    },
+    {
+      "path": "ETSI TS 138 133.pdf",
+      "size": 775608,
+      "mtime_ns": 1770648609060084000,
+      "sha256": "de38187bf8861e5059199d94000ad95ba2318ae2a3d4859d04f39c9f2ff937fd"
+    },
+    {
+      "path": "Failure Management in 5G RAN Challenges and Open Research Lines.pdf",
+      "size": 1630502,
+      "mtime_ns": 1770648441675522300,
+      "sha256": "7ee11e5431c31603883cbbf3a72b0d9713249cbf63576c2acc474759cb999fa7"
+    },
+    {
+      "path": "Fast_and_Accurate_Root_Cause_Analysis_Based_on_Signalling_Messages_for_5G_Networks.pdf",
+      "size": 1468698,
+      "mtime_ns": 1770648393200230400,
+      "sha256": "60aaf0a5a77b8c614df3d11e35fc82b9fac3ac74c333631cf9aa70bc9946942e"
+    },
+    {
+      "path": "Monitoring 5G Backhaul An In-Band Telemetry Approach for Quality of Service.pdf",
+      "size": 3250505,
+      "mtime_ns": 1770648903381663900,
+      "sha256": "0e9e24a92ece2f4d6a16f313246a24c974317af44ee36b2d020dae0238107aa5"
+    },
+    {
+      "path": "Novel modeling and optimization for joint Cybersecurity vs QoS Intrusion Detection Mechanisms in 5G networks.pdf",
+      "size": 2190817,
+      "mtime_ns": 1770649063064339800,
+      "sha256": "17a9f85f9856e7e0b22fe9136f1c1fb09be63d02316e8a4bab05f493cebb490b"
+    },
+    {
+      "path": "Real Time Data Measurement Methodology to Evaluate the 5G Network Performance Indicators.pdf",
+      "size": 2896423,
+      "mtime_ns": 1770648803365195400,
+      "sha256": "fe24bf2140caffb32c82a7804a2db389bfb38c32fa829bede8086fdcccd58362"
+    },
+    {
+      "path": "Real Time Monitoring Systems (5G 6G & Beyond) A Technical Review.pdf",
+      "size": 669187,
+      "mtime_ns": 1770648849581594900,
+      "sha256": "2e97c4106f01cca6db16474ecd88501e84e1f6c34f3fddad458412c97c4c3666"
+    },
+    {
+      "path": "Root Cause Analysis in 5G 6G Networks.pdf",
+      "size": 434026,
+      "mtime_ns": 1770648266950289600,
+      "sha256": "88cf1896d5ac56f2e533bd98fde091ba07eafda2e9962fa840d19255e3bd7d03"
+    },
+    {
+      "path": "Towards Network Data Analytics in 5G Systems and Beyond.pdf",
+      "size": 385257,
+      "mtime_ns": 1770648777109597000,
+      "sha256": "e6a8d8d4dda169b23dc2bc01a0f66e20de842cc87c3504371ad8be4405c017a8"
+    },
+    {
+      "path": "Towards NWDAF enabled Analytics and Closed Loop Automation in 5G Networks.pdf",
+      "size": 864573,
+      "mtime_ns": 1770648753772811400,
+      "sha256": "7d5c0eba20f2ce6fc7d20d0895e9076c0beb8f416e0236e6a631c13a9ad28769"
+    },
+    {
+      "path": "User Plane Performance in Beyond 5G Networks Comprehensive Analysisand Evaluation.pdf",
+      "size": 2094776,
+      "mtime_ns": 1770648727285579000,
+      "sha256": "51f4c7449615c15bdcbf997691e1a16e11982335bee2c85316295839f1d47fac"
+    }
+  ]
+}
