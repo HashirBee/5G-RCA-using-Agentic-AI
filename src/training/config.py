@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+import os
 from pathlib import Path
 
 
@@ -23,6 +24,9 @@ class TrainingConfig:
     random_state: int = 42
 
     experiment_name: str = "fiveg-window-classification"
+    mlflow_tracking_uri: str | None = None
+    mlflow_tracking_username: str | None = None
+    mlflow_tracking_password: str | None = None
     primary_metric: str = "macro_f1"
     save_best_model_prefix: str = "best_model_"
     tuning_top_n: int = 2
@@ -35,6 +39,12 @@ class TrainingConfig:
         self.models_dir = self.project_root / "models"
         self.mlruns_dir = self.project_root / "mlruns"
         self.reports_dir = self.project_root / "reports" / "training"
+        if self.mlflow_tracking_uri is None:
+            self.mlflow_tracking_uri = self.mlruns_dir.resolve().as_uri()
+        if self.mlflow_tracking_username is None:
+            self.mlflow_tracking_username = os.getenv("MLFLOW_TRACKING_USERNAME")
+        if self.mlflow_tracking_password is None:
+            self.mlflow_tracking_password = os.getenv("MLFLOW_TRACKING_PASSWORD")
 
         total = self.train_size + self.eval_size + self.test_size
         if abs(total - 1.0) > 1e-9:

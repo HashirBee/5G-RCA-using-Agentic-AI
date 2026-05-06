@@ -3,6 +3,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from datetime import UTC, datetime
 import json
+import os
 from pathlib import Path
 from shutil import copy2
 from tempfile import TemporaryDirectory
@@ -68,7 +69,11 @@ def train_classifiers(config: TrainingConfig | None = None) -> TrainingRunSummar
     config.mlruns_dir.mkdir(parents=True, exist_ok=True)
     config.reports_dir.mkdir(parents=True, exist_ok=True)
 
-    mlflow.set_tracking_uri(config.mlruns_dir.resolve().as_uri())
+    if config.mlflow_tracking_username:
+        os.environ["MLFLOW_TRACKING_USERNAME"] = config.mlflow_tracking_username
+    if config.mlflow_tracking_password:
+        os.environ["MLFLOW_TRACKING_PASSWORD"] = config.mlflow_tracking_password
+    mlflow.set_tracking_uri(config.mlflow_tracking_uri)
     mlflow.set_experiment(config.experiment_name)
 
     bundle = load_training_bundle(config)
@@ -235,7 +240,7 @@ def train_classifiers(config: TrainingConfig | None = None) -> TrainingRunSummar
         best_model_name=best_candidate.candidate_name,
         best_model_path=str(best_model_path),
         experiment_name=config.experiment_name,
-        tracking_uri=config.mlruns_dir.resolve().as_uri(),
+        tracking_uri=str(config.mlflow_tracking_uri),
         comparison_csv_path=str(comparison_csv_path),
     )
 

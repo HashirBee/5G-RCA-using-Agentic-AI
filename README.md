@@ -169,6 +169,27 @@ Artifacts are written to:
 - `models/`
 - `reports/training/`
 
+### Training with DagsHub MLflow tracking
+
+To log runs to DagsHub instead of local `mlruns/`, set MLflow credentials and pass the tracking URI:
+
+```bash
+setx MLFLOW_TRACKING_USERNAME "HashirBee"
+setx MLFLOW_TRACKING_PASSWORD "<your_dagshub_access_token>"
+```
+
+Open a new terminal session after `setx`, then run:
+
+```bash
+fiveg-train --project-root . --experiment-name fiveg-window-classification --mlflow-tracking-uri "https://dagshub.com/HashirBee/5G-RCA-using-Agentic-AI.mlflow"
+```
+
+You can also pass credentials directly (not recommended for shell history safety):
+
+```bash
+fiveg-train --project-root . --mlflow-tracking-uri "https://dagshub.com/HashirBee/5G-RCA-using-Agentic-AI.mlflow" --mlflow-tracking-username "HashirBee" --mlflow-tracking-password "<your_dagshub_access_token>"
+```
+
 ## 3) Batch Inference
 
 ```bash
